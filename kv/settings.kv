@@ -1,0 +1,24 @@
+<SettingsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        TextInput:
+            id: app_name
+            hint_text: "اسم التطبيق"
+            text: app.root.get_screen("home").manager.app_name if hasattr(app.root.get_screen("home").manager, "app_name") else ""
+
+        TextInput:
+            id: logo
+            hint_text: "مسار شعار المتجر"
+            text: "logo.png"
+
+        Button:
+            text: "حفظ الإعدادات"
+            on_release:
+                app.save_settings(app_name.text, logo.text)
+
+        Button:
+            text: "العودة"
+            on_release: app.root.current = "home"

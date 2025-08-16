@@ -1,0 +1,21 @@
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 20
+
+        Label:
+            text: app.root.get_screen("home").manager.app_name if hasattr(app.root.get_screen("home").manager, "app_name") else "مرحبا بك"
+            font_size: 24
+
+        Button:
+            text: "عرض المنتجات"
+            on_release: app.root.current = "products"
+
+        Button:
+            text: "إضافة منتج"
+            on_release: app.root.current = "add_product"
+
+        Button:
+            text: "الإعدادات"
+            on_release: app.root.current = "settings"

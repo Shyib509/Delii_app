@@ -1,0 +1,37 @@
+<AddProductScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        TextInput:
+            id: name
+            hint_text: "اسم المنتج"
+
+        TextInput:
+            id: sku
+            hint_text: "SKU"
+
+        TextInput:
+            id: price
+            hint_text: "السعر"
+            input_filter: "float"
+
+        TextInput:
+            id: stock
+            hint_text: "المخزون"
+            input_filter: "int"
+
+        TextInput:
+            id: image_path
+            hint_text: "مسار صورة المنتج"
+
+        Button:
+            text: "إضافة المنتج"
+            on_release:
+                app.add_product(name.text, sku.text, float(price.text), int(stock.text), image_path.text)
+                name.text = ""; sku.text = ""; price.text = ""; stock.text = ""; image_path.text = ""
+
+        Button:
+            text: "العودة"
+            on_release: app.root.current = "home"
